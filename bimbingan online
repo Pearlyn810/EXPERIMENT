@@ -1,0 +1,98 @@
+from colorama import init, Fore, Style
+init(autoreset=True)
+
+def pesan():
+    print('Hello, selamat datang di kelas Computer Programming')
+    
+def tampilan(name, age):
+    read = f'{name} berusia {age} tahun'
+    return read
+
+def faktorial(x):
+    y=1
+    for i in range(1, x+1):
+        y *= i
+    return f'Nilai dari {x}! adalah {y}'
+    
+def data_diri(nama, umur, tingkat):
+    print(f'Nama saya {nama}, saya berusia {umur} tahun, saya berada di tingkat {tingkat}')
+    
+def luas_lingkaran(r):
+    phi=3.14
+    return phi*r*r
+
+def luas_lingkaran_r(r):
+    phi=3.14
+    print('Luas linkaran adalah',phi*r*r)
+
+def keliling_lingkaran_r(r):
+    phi=3.14
+    print('Keliling lingkaran adalah',2*phi*r)
+
+def menu_ling():
+    while(True):
+        print(Fore.BLUE + 'Menu:   1. Luas Lingkaran\n\t2. Keliling Lingkaran\n\t3. Exit')
+        inp=int(input("Masukan Angka 1-3: ")) 
+        if inp==1:
+            r=int(input('Masukkan jari-jari lingkaran: '))
+            print('Luas lingkaran adalah', luas_lingkaran(r))
+        elif inp==2:
+            r=int(input('Masukkan jari-jari lingkaran:'))
+            keliling_lingkaran_r(r)
+        elif inp==3: 
+            print(Fore.GREEN + 'exit')
+            break
+        else: print(Fore.RED + 'Invalid Input!')
+
+def pola():
+    for i in range(0,6):
+        if i<2 or i>3: print('*'*6, end='')
+        elif i>1 and i<5: print('*'*3, end='')
+        print()
+
+def pola2():
+    row=4
+    for i in range(1, row+1):
+        print('*'*i, end='')
+        print()
+    for a in range(row-1, 0, -1):
+        print('*'*(a),end='')
+        print()
+        
+def pola3():
+    row=4
+    for i in range(1, row+1):
+        print(' '*(row-i),end='')
+        print('*'*(i*2-1), end='')
+        print()
+    for a in range(row-1, 0, -1):
+        print(' '*(row-a), end='')
+        print('*'*(a*2-1),end='')
+        print()
+    
+    
+print(Fore.LIGHTYELLOW_EX + '-------------------------------------------------------------------')
+print(Fore.LIGHTYELLOW_EX + Style.BRIGHT + "====================WELCOME TO PEARL'S WORK SPACE====================\nPlease choose a program to run!\n")
+
+while(True):
+    print(Fore.YELLOW + '__________________________________Menu_________________________________')
+    print(Fore.CYAN + '1. Tampilkan Pesan\t\t2. Tampilan Nama & Usia\n3. Faktorial\t\t\t4. Input & Output Data Diri')
+    print(Fore.CYAN + '5. Menu Lingkaran\t\t6. Pola Kotak\n7. Pola Setengah Layangan\t8. Pola Diamond\n9. Quit')
+    choice=int(input(Fore.GREEN + 'Masukkan Pilihan: '))
+    print()
+
+    match choice:
+        case 1: pesan()
+        case 2: print(tampilan(input('Masukkan nama anda: '), int(input('Anda berusia: '))))
+        case 3: print(faktorial(int(input('Masukkan angka yang ingin di faktorialkan: '))))
+        case 4: data_diri(input('Nama anda? '), int(input('Usia anda? ')), int(input('Tingkat anda? ')))
+        case 5: menu_ling()
+        case 6: pola()
+        case 7: pola2()
+        case 8: pola3()
+        case 9: 
+            print(Fore.GREEN + 'PROGRAM SELESAI!')
+            break
+        case _: print(Fore.RED + 'ANGKA TIDAK VALID!')
+        
+    print('\n')
